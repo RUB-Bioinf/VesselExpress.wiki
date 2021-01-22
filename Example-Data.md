@@ -12,4 +12,4 @@ The example data has been made available by the [Chair of Vascular Neurology and
 
 ## Setup
 
-Once you have downloaded the example data, follow this page on how to run the pipeline on the example data: TBA.
+Once you have downloaded the example data, follow this page on how to run the pipeline on the example data: https://github.com/RUB-Bioinf/LightSheetBrainVesselSkeletonization/wiki/Running-the-Pipeline
