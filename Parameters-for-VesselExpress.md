@@ -1,0 +1,125 @@
+# Parameters
+
+**VesselExpress** and its modules can be configured to a very precise degree.
+These parameters for the whole pipeline can be placed in a `config.json` file.
+You can learn more about the *json* file format here: https://www.json.org
+
+An example for the config file can be found [here](https://github.com/RUB-Bioinf/VesselExpress/blob/master/VesselExpress/data/config_standard.json).
+
+### Placement
+
+In order for VesselExpress to recognize the file, place it in this path:
+```
+/home/path/to/config.json
+```
+
+# Parameters for Modules
+Every module comes with it's own set of parameters.
+See the sections below for detailed information on every parameter for every module.
+
+## General
+These parameters are placed in the root of the *json* file and affect general workflows.
+ - `imgFolder`: A string containing ...
+ - `segmentation`: TBA
+ - `3D`: TBA
+ - `render`: TBA
+
+## franginet
+Description TBA
+ - `model`: TBA
+ - `mode`: TBA
+ - `normalization`: TBA
+ - `average`: TBA
+ - `mode_img`: TBA
+ - `gpus`: TBA
+ - `batch_size`: TBA
+
+## frangi
+Description TBA
+ - `sigma_min`: TBA. Default value: 2.0
+ - `sigma_max`: TBA. Default value: 5.0
+ - `sigma_steps`: TBA. Default value: 3
+ - `alpha`: TBA. Default value: 0.5
+ - `beta`: TBA. Default value: 500.0
+ - `gamma`: TBA. Default value: 500.0
+
+## threshold
+Description TBA
+ - `value`: TBA. Default value: 0
+ - `ball_radius`: TBA. Default value: 3
+ - `artifact_size`: TBA. Default value: 5
+ - `block_size`: TBA. Default value: 137
+ - `denoise`: TBA. Default value: 1
+
+## graphAnalysis
+Description TBA
+ - `pixel_dimensions`: TBA. Default value: "1.0,1.0,1.0"
+ - `pruning_scale`: TBA. Default value: 1.5
+ - `length_limit`: TBA. Default value: 3
+ - `branching_threshold`: TBA. Default value: 0.25
+ - `all_stats`: TBA. Default value: 0
+ - `experimental_flag`: TBA. Default value: 0
+
+## Rendering
+This section contains all information on the 2D and 3D rendering of your data (if enabled - see *general* parameters).
+Parameters in this section are applied to rendering the binary segmentation and skeletonization as well.
+The *binary* and *skeleton* sections below can be used to override certain parameters for the respective previews.
+
+The rendering is done using *Blender*.
+Many of the parameters here are parsed directly to Blender.
+Learn more about the software here: https://www.blender.org/
+
+Params
+ - `model_file_path`: A string containing the path to the `.sty` file to be processed.
+ - `out_dir`: A string containing the path to a directory to save the resulting files in.
+ - `save_raw`: Boolean parameter. If enabled, the `.blend` file of your mesh is saved. You can open this file in Blender for custom analysis later. 
+ - `save_glb`: Boolean parameter. If enabled, the mesh and its material are saved as a `.glb` file.
+ - `camera_pos_x`: The original camera *x*-position. From the original position, the camera is zoomed out, until the mesh is fully visible. Default value: -2.0.
+ - `camera_pos_y`: The original camera *y*-position. Default value: 3.0.
+ - `camera_pos_z`: The original camera *z*-position. Default value: 3.0.
+ - `camera_angle_x`: The original camera *x* euler angle. Default value: 422.0.
+ - `camera_angle_y`: The original camera *y* euler angle. Default value: 0.0.
+ - `camera_angle_z`: The original camera *z* euler angle. Default value: 149.0.
+ - `background_r`: Float parameter between 0.0 and 1.0. The *r*-color component for the background. Default value: 0.638.
+ - `background_g`: Float parameter between 0.0 and 1.0. The *g*-color component for the background. Default value: 0.638.
+ - `background_b`: Float parameter between 0.0 and 1.0. The *b*-color component for the background. Default value: 0.638.
+ - `background_a`: Float parameter between 0.0 and 1.0. The *a*-color component for the background. Default value: 1.0.
+ - `background_intensity`: Float parameter between 0.0 and 1.0. Background intensity. Default value: 1.0.
+ - `mesh_r`: Float parameter between 0.0 and 1.0. The *r*-color component for the mesh. (Overwritten by the other modules.)
+ - `mesh_g`: Float parameter between 0.0 and 1.0. The *g*-color component for the mesh. (Overwritten by the other modules.)
+ - `mesh_b`: Float parameter between 0.0 and 1.0. The *b*-color component for the mesh. (Overwritten by the other modules.)
+ - `mesh_a`: Float parameter between 0.0 and 1.0. The *a*-color component for the mesh. (Overwritten by the other modules.)
+ - `mesh_roughness`: Float parameter between 0.0 and 1.0. Describes the roughness for the material. (Overwritten by other modules.)
+ - `mesh_metallic`: Float parameter between 0.0 and 1.0. Describes the metallic for the material. (Overwritten by other modules.)
+ - `mesh_sheen`: Float parameter between 0.0 and 1.0. Describes the sheen for the material. (Overwritten by other modules.)
+ - `mesh_specular`: Float parameter between 0.0 and 1.0. Describes the specularity for the material. (Overwritten by other modules.)
+ - `render_engine`: String parameter. The rendering engine to be used by Blender. Can be set to: 'CYCLES' (Default), 'BLENDER_EEVEE', 'BLENDER_WORKBENCH'.
+ - `render_device`: String parameter. The device to render on. Can be set to: 'CPU' (Default) or 'GPU'.
+ - `render_distance`: Integer parameter. The maximum distance for the camera's furthest frustum plane in blender units. Default: 500000.
+ - `image_resolution_x`: Integer parameter. The rendered 2D image's *x* size in pixel. Default: 1920.
+ - `image_resolution_y`: Integer parameter. The rendered 2D image's *y* size in pixel. Default: 1080.
+ - `image_resolution_scale`: Float parameter. Scales the `image_resolution_x` and `image_resolution_y` parameters by this value. Default: 1.0.
+ - `image_color_mode`: String parameter. Image's color mode. Can be set to: 'BW', 'RGB' (Default), 'RGBA'.
+ - `image_bit_depth`: Integer parameter. Describes the image's bit depth. Can be set to 8 (Default) or 16.
+ - `file_format`: String parameter. The file format to save the image to. Can be set to: 'JPEG', 'PNG' (Default), 'TIFF', 'IRIS', 'JPEG2000', 'BMP', 'TARGA', 'TARGA_RAW'.
+ - `image_compression`: Float paramter between 0.0 and 1.0. Sets the image compression rate. Default 0.0 (uncompressed).
+
+#### rendering_binary
+For rendering the segmentation, the following *Rendering* parameters are overwritten as such:
+ - `mesh_r`: Overwritten to: 0.528
+ - `mesh_g`: Overwritten to: 0.002
+ - `mesh_b`: Overwritten to: 0.0013
+ - `mesh_roughness`: Overwritten to: 0.65
+ - `mesh_metallic`: Overwritten to: 0.0
+ - `mesh_sheen`: Overwritten to: 0.0
+ - `mesh_specular`: Overwritten to: 0.0
+
+#### rendering_skeleton
+For rendering the skeletonization, the following *Rendering* parameters are overwritten as such:
+ - `mesh_r`: Overwritten to: 0.01
+ - `mesh_g`: Overwritten to: 0.06
+ - `mesh_b`: Overwritten to: 0.528
+ - `mesh_roughness`: Overwritten to: 0.0
+ - `mesh_metallic`: Overwritten to: 0.792
+ - `mesh_sheen`: Overwritten to: 0.15
+ - `mesh_specular`: Overwritten to: 0.233
