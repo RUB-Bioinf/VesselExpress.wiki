@@ -27,13 +27,13 @@ Then, you can locate the logs in this directory:
 /path/to/logs
 ```
 
-Lastly, you can always submit a bug report here: https://github.com/RUB-Bioinf/VesselExpress/issues
+Lastly, you can always submit a bug report here: &nbsp; [![Issues](https://img.shields.io/github/issues/RUB-Bioinf/VesselExpress?style=flat)](https://github.com/RUB-Bioinf/VesselExpress/issues)
 
-#### I have closed the Terminal while using the Web Interface
+### I have closed the Terminal while using the Web Interface
 Leave the terminal running while using VesselExpress.
 The terminal hosts VesselExpress and when you close it, the connection to the webseite is lost and your calculations interrupted.
 
-#### Is VesselExpress running on a Webseite?
+### Is VesselExpress running on a Webseite?
 No, VesselExpress is running on the machine you execute the docker in.
 You use the Webseite to communicate with your docker.
 That means, calculations made, are running on your own device and VesselExpress' performance is dependent on the hardware you supply.
