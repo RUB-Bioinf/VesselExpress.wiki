@@ -10,7 +10,7 @@ An example for the config file can be found [here](https://github.com/RUB-Bioinf
 
 In order for VesselExpress to recognize the file, place it in this path:
 ```
-/home/path/to/config.json
+/home/path/to/VesselExpress/VesselExpress/data/config.json
 ```
 
 # Parameters for Modules
@@ -19,10 +19,10 @@ See the sections below for detailed information on every parameter for every mod
 
 ## General
 These parameters are placed in the root of the *json* file and affect general workflows.
- - `imgFolder`: A string containing ...
+ - `imgFolder`: A string containing the name of the folder that contains the images. Default: "data"
  - `segmentation`: TBA
- - `3D`: TBA
- - `render`: TBA
+ - `3D`: Boolean parameter. If enabled, 3D images will be expected. Disable when processing 2D images. Default value: 1
+ - `render`: Boolean parameter. If enabled, 2D and 3D previews of the vasculature will be generated. Default value: 0
 
 ## franginet
 Description TBA
