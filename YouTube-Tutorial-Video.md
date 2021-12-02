@@ -9,8 +9,8 @@ You can use this YouTube Video for visualized instructions on how to download, s
 [![Video Likes](https://img.shields.io/youtube/likes/a8GWVKJNh68?style=social)](https://www.youtube.com/watch?v=a8GWVKJNh68)
 
 ## Links Mentioned
-
-- Docker Setup & Download CMD Instructions: `docker run -p 5000:5000 philippasp/vesselexpress`
+- Docker Setup & Download Guide: https://youtu.be/h0Lwtcje-Jo
+- Starting VesselExpress CMD prompt: `docker run -p 5000:5000 philippasp/vesselexpress`
 - Browser-Based User-Interface: `localhost:5000`
 - Download Example data: https://github.com/RUB-Bioinf/VesselExpress/wiki/Example-Data
 
