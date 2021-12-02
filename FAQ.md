@@ -38,3 +38,5 @@ No, VesselExpress is running on the machine you execute the docker in.
 You use the Webseite to communicate with your docker.
 That means, calculations made, are running on your own device and VesselExpress' performance is dependent on the hardware you supply.
 
+### Does VesselExpress work with Microsoft Internet Explorer?
+Currently, VesselExpress does **not** support Microsoft Internet Explorer. Alternatively, you can try using other Browsers, i.e. Mozilla Firefox, Google Chrome or Microsoft Edge.
