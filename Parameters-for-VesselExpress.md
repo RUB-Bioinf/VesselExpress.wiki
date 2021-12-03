@@ -22,7 +22,7 @@ These parameters are placed in the root of the *json* file and affect general wo
  - `imgFolder`: A string containing the name of the folder that contains the images. Default: "data"
  - `segmentation`: possible parameters: 'frangi' (default) will use vmtk-3D-Frangi-filter, 'frangi2D' will use scikit-image-2D-Frangi_filter, 'franginet' will use FrangiNet, 'franginet_gpu' will use FrangiNet with graphical units
  - `3D`: A string containing the image dimension to process. Either '3D' (default) or '2D'
- - `render`: Integer parameter. If 1, 2D and 3D previews of the vasculature will be generated. Default value: 0
+ - `render`: Integer parameter. If 1, 2D and 3D previews of the vasculature will be generated. Recommended on sophisticated hardware otherwise will require long processing time. Default value: 0
 
 ## franginet
 Description TBA
