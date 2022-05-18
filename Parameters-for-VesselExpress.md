@@ -44,7 +44,7 @@ This section defines the parameters used for the 3D segmentation.
 ## graphAnalysis
 This section defines the parameters used for the graph analysis.
  - `pixel_dimensions`: A string with the pixel dimensions in format "z,y,x". Default value: "1.0,1.0,1.0"
- - `pruning_scale`: Scaling factor for pruning as float. All branches which length multiplied by this factor are below the distance to the closest background point are pruned. Default value: 1.5
+ - `pruning_scale`: Scaling factor for pruning as float. All branches which length are below the distance scaled by this factor to the closest background point are pruned. Default value: 1.5
  - `length_limit`: Minimum branch length as float. All branches below this length will be removed. Default value: 3.0
  - `diameter_scale`: Branches with lengths shorter than their diameter multiplied by this factor are removed. Default value: 2.0
  - `branching_threshold`: Percentage segment length to use for vectorization of branches for branching angle calculation. Default value: 0.25
