@@ -24,7 +24,7 @@ These parameters are placed in the root of the *json* file and affect general wo
  - `marching_cubes`: Integer parameter. If 1, an in-house implementation of the marching cubes algorithm is executed, otherwise the marching cubes implementation of scikit-image is executed. Default value: 0
 
 ## segmentation3D
-This section defines the parameters used for the 3D segmentation.
+This section defines the parameters used for the 3D segmentation. 
  - `smoothing`: Either 1 or 0. If 1, edge preserving smoothing is performed. Default value: 1
  - `core_threshold`: The cutoff-value to split the image in fore- and background is calculated by mean + standard deviation of the image intensities scaled by this factor. Set to 0 for no thresholding. Default value: 3.0
  - `core_vessel_1`: Either 1 or 0. If 1, Frangi filter is applied. Default value: 1.
