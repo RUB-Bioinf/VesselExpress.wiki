@@ -8,57 +8,48 @@ An example for the config file can be found [here](https://github.com/RUB-Bioinf
 
 ### Placement
 
-In order for VesselExpress to recognize the file, place it in this path:
-```
-/home/path/to/VesselExpress/VesselExpress/data/config.json
-```
+In order for VesselExpress to recognize the file, place it in a folder together with the data to be processed when using the cli version.
 
 # Parameters for Modules
 Every module comes with it's own set of parameters.
-See the sections below for detailed information on every parameter for every module.
+See the sections below for detailed information on every parameter for the main modules used for 3D image processing.
 
 ## General
 These parameters are placed in the root of the *json* file and affect general workflows.
  - `imgFolder`: A string containing the name of the folder that contains the images. Default: "data"
- - `segmentation`: possible parameters: 'frangi' (default) will use vmtk-3D-Frangi-filter, 'frangi2D' will use scikit-image-2D-Frangi_filter, 'franginet' will use FrangiNet, 'franginet_gpu' will use FrangiNet with graphical units
+ - `segmentation`: Possible parameters: 'segmentation3D' (default) will use 3D segmentation routine, 'segmentation2D' will use 2D segmentation routine, 'franginet' will use FrangiNet, 'franginet_gpu' will use FrangiNet with graphical units
+ - `small_RAM_mode`: Integer parameter. If 1, Dask will be used to enable processing of larger images with low RAM. This will slow down the processing. Default value: 0
  - `3D`: A string containing the image dimension to process. Either '3D' (default) or '2D'
  - `render`: Integer parameter. If 1, 2D and 3D previews of the vasculature will be generated. Recommended on sophisticated hardware otherwise will require long processing time. Default value: 0
+ - `marching_cubes`: Integer parameter. If 1, an in-house implementation of the marching cubes algorithm is executed, otherwise the marching cubes implementation of scikit-image is executed. Default value: 0
 
-## franginet
-Description TBA
- - `model`: TBA
- - `mode`: TBA
- - `normalization`: TBA
- - `average`: TBA
- - `mode_img`: TBA
- - `gpus`: TBA
- - `batch_size`: TBA
-
-## frangi
-Description TBA
- - `sigma_min`: TBA. Default value: 2.0
- - `sigma_max`: TBA. Default value: 5.0
- - `sigma_steps`: TBA. Default value: 3
- - `alpha`: TBA. Default value: 0.5
- - `beta`: TBA. Default value: 500.0
- - `gamma`: TBA. Default value: 500.0
-
-## threshold
-Description TBA
- - `value`: TBA. Default value: 0
- - `ball_radius`: TBA. Default value: 3
- - `artifact_size`: TBA. Default value: 5
- - `block_size`: TBA. Default value: 137
- - `denoise`: TBA. Default value: 1
+## segmentation3D
+This section defines the parameters used for the 3D segmentation.
+ - `smoothing`: Either 1 or 0. If 1, edge preserving smoothing is performed. Default value: 1
+ - `core_threshold`: The cutoff-value to split the image in fore- and background is calculated by mean + standard deviation of the image intensities scaled by this factor. Set to 0 for no thresholding. Default value: 3.0
+ - `core_vessel_1`: Either 1 or 0. If 1, Frangi filter is applied. Default value: 1.
+ - `gamma_1`: The sensitivity of the filter to tubular shapes. Default value: 5.
+ - `sigma_1`: The kernel size of the filter. Should be set according to expected vessel diameter. Default value: 1.0.
+ - `cutoff_method_1`: Method for determining the cutoff-value which splits the image in fore- and background. Possible parameters: `threshold_otsu`, `threshold_triangle`, `threshold_li` Default value: `threshold_triangle`.
+ - `core_vessel_2`: Either 1 or 0. If 1, Frangi filter is applied. Default value: 1.
+ - `gamma_2`: The sensitivity of the filter to tubular shapes. Default value: 5.
+ - `sigma_2`: The kernel size of the filter. Should be set according to expected thickest vessel diameter. Default value: 1.0.
+ - `cutoff_method_2`: Method for determining the cutoff-value which splits the image in fore- and background. Possible parameters: `threshold_otsu`, `threshold_triangle`, `threshold_li` Default value: `threshold_triangle`.
+ - `post_closing`: Pixel size of cube structuring element of closing operation, set to 0 for no closing. Default value: 5.
+ - `post_thinning`: Either 1 or 0. Set to 1 to perform topology-preserving-thinning. Default value: 1.
+ - `thin`: The amount to thin in pixels. Default value: 1.
+ - `min_thickness`: Half of the minimum width you want to keep from being thinned. Default value: 1.
+ - `post_cleaning`: The smallest allowable object size in pixels. Set to 0 for no cleaning. Default value: 100.
 
 ## graphAnalysis
-Description TBA
- - `pixel_dimensions`: TBA. Default value: "1.0,1.0,1.0"
- - `pruning_scale`: TBA. Default value: 1.5
- - `length_limit`: TBA. Default value: 3
- - `branching_threshold`: TBA. Default value: 0.25
- - `all_stats`: TBA. Default value: 0
- - `experimental_flag`: TBA. Default value: 0
+This section defines the parameters used for the graph analysis.
+ - `pixel_dimensions`: A string with the pixel dimensions in format "z,y,x". Default value: "1.0,1.0,1.0"
+ - `pruning_scale`: Scaling factor for pruning as float. All branches which length multiplied by this factor are below the distance to the closest background point are pruned. Default value: 1.5
+ - `length_limit`: Minimum branch length as float. All branches below this length will be removed. Default value: 3.0
+ - `diameter_scale`: Branches with lengths shorter than their diameter multiplied by this factor are removed. Default value: 2.0
+ - `branching_threshold`: Percentage segment length to use for vectorization of branches for branching angle calculation. Default value: 0.25
+ - `extended output`: Either 1 or 0. If set to 1 graph outputs are generated. Default value: 1
+ - `experimental_flag`: Either 1 or 0. If set to 1 experimental statistics are calculated. Default value: 0
 
 ## Rendering
 This section contains all information on the 2D and 3D rendering of your data (if enabled - see *general* parameters).
