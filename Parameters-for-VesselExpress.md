@@ -27,11 +27,11 @@ These parameters are placed in the root of the *json* file and affect general wo
 This section defines the parameters used for the 3D segmentation. 
  - `smoothing`: Either 1 or 0. If 1, edge preserving smoothing is performed. Default value: 1
  - `core_threshold`: The cutoff-value to split the image in fore- and background is calculated by mean + standard deviation of the image intensities scaled by this factor. Set to 0 for no thresholding. Default value: 3.0
- - `core_vessel_1`: Either 1 or 0. If 1, Frangi filter is applied. Default value: 1.
+ - `core_vessel_1`: Either 1 or 0. If 1, a Frangi filter is applied. Default value: 1.
  - `gamma_1`: The sensitivity of the filter to tubular shapes. Default value: 5.
  - `sigma_1`: The kernel size of the filter. Should be set according to expected vessel diameter. Default value: 1.0.
  - `cutoff_method_1`: Method for determining the cutoff-value which splits the image in fore- and background. Possible parameters: `threshold_otsu`, `threshold_triangle`, `threshold_li` Default value: `threshold_triangle`.
- - `core_vessel_2`: Either 1 or 0. If 1, Frangi filter is applied. Default value: 1.
+ - `core_vessel_2`: Either 1 or 0. If 1, a second Frangi filter is applied. Default value: 1.
  - `gamma_2`: The sensitivity of the filter to tubular shapes. Default value: 5.
  - `sigma_2`: The kernel size of the filter. Should be set according to expected thickest vessel diameter. Default value: 1.0.
  - `cutoff_method_2`: Method for determining the cutoff-value which splits the image in fore- and background. Possible parameters: `threshold_otsu`, `threshold_triangle`, `threshold_li` Default value: `threshold_triangle`.
