@@ -52,8 +52,8 @@ This section defines the parameters used for the graph analysis.
  - `experimental_flag`: Either 1 or 0. If set to 1 experimental statistics are calculated. Default value: 0
  - `remove_border_end_pts`: Either 1 or 0. If set to 1 end points which are are at the image border are removed and excluded from quantification. Default value: 0
  - `remove_end_pts_from_small_filaments`: Either 1 or 0. If set to 1 end points from filaments with less than 5 segments are removed and excluded from quantification.
- - `seg_interpolate`: Either 1 or 0. If set to 1 segment interpolation (smoothing of vessels) is performed.
- - `cut_neighbor_brpt_segs`: This parameter can be used to disable (if set to 0) the deletion of segments connected through 2 branching points which do not fulfill the criteria defined by length_limit and diameter_scale.
+ - `seg_interpolate`: Either 1 or 0. If set to 1 segment interpolation (smoothing of vessels) is performed. Default value: 0
+ - `cut_neighbor_brpt_segs`: This parameter can be used to disable (if set to 0) the deletion of segments connected through 2 branching points which do not fulfill the criteria defined by `length_limit` and `diameter_scale`. Then only segments with a terminating end which do not fulfill the criteria defined by `length_limit` and `diameter_scale` are removed. Default value: 1
 
 
 ## Rendering
