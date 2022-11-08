@@ -50,6 +50,11 @@ This section defines the parameters used for the graph analysis.
  - `branching_threshold`: Percentage segment length to use for vectorization of branches for branching angle calculation. Default value: 0.25
  - `extended output`: Either 1 or 0. If set to 1 graph outputs are generated. Default value: 1
  - `experimental_flag`: Either 1 or 0. If set to 1 experimental statistics are calculated. Default value: 0
+ - `remove_border_end_pts`: Either 1 or 0. If set to 1 end points which are are at the image border are removed and excluded from quantification. Default value: 0
+ - `remove_end_pts_from_small_filaments`: Either 1 or 0. If set to 1 end points from filaments with less than 5 segments are removed and excluded from quantification.
+ - `seg_interpolate`: Either 1 or 0. If set to 1 segment interpolation (smoothing of vessels) is performed.
+ - `cut_neighbor_brpt_segs`: This parameter can be used to disable (if set to 0) the deletion of segments connected through 2 branching points which do not fulfill the criteria defined by length_limit and diameter_scale.
+
 
 ## Rendering
 This section contains all information on the 2D and 3D rendering of your data (if enabled - see *general* parameters).
